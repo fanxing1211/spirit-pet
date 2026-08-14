@@ -1,0 +1,22 @@
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+out/
+build/
+
+# 临时文件
+temp/
+*.tgz
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
+
+# 环境变量（如有）
+.env
+.env.local

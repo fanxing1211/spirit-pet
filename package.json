@@ -1,0 +1,65 @@
+{
+  "name": "spirit-pet",
+  "version": "1.0.0",
+  "description": "灵伴 SpiritPet - 桌面AI宠物伴侣",
+  "main": "dist/main/index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:renderer\" \"npm run dev:main\"",
+    "dev:renderer": "webpack serve --config webpack.renderer.config.js --mode development",
+    "dev:main": "npm run build:preload && npm run build:main:tsc && electron .",
+    "build": "npm run build:renderer && npm run build:preload && npm run build:main:tsc",
+    "build:renderer": "webpack --config webpack.renderer.config.js --mode production",
+    "build:preload": "tsc -p tsconfig.preload.json",
+    "build:main:tsc": "tsc -p tsconfig.main.json",
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "electron-store": "^8.1.0",
+    "framer-motion": "^10.16.4",
+    "mysql2": "^3.23.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "zustand": "^4.4.7"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.37",
+    "@types/react-dom": "^18.2.15",
+    "concurrently": "^8.2.2",
+    "copy-webpack-plugin": "^11.0.0",
+    "css-loader": "^6.8.1",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
+    "html-webpack-plugin": "^5.5.4",
+    "style-loader": "^3.3.3",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.3.2",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^4.15.1"
+  },
+  "build": {
+    "appId": "com.spiritpet.app",
+    "productName": "灵伴",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "src/resources/**/*"
+    ],
+    "win": {
+      "icon": "src/resources/icon.ico",
+      "target": "nsis"
+    },
+    "mac": {
+      "icon": "src/resources/icon.png",
+      "target": "dmg"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

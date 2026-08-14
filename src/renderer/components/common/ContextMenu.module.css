@@ -1,0 +1,52 @@
+.contextMenu {
+  position: fixed;
+  background: #FFFFFF;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  padding: 4px;
+  z-index: 10000;
+  min-width: 140px;
+  animation: menuFadeIn 0.15s ease;
+}
+
+@keyframes menuFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.menuItem {
+  height: 32px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  user-select: none;
+}
+
+.menuItem:hover {
+  background: #F5F5F5;
+}
+
+.menuItem:active {
+  background: #EEEEEE;
+}
+
+.menuLabel {
+  font-size: 13px;
+  color: #3D2B1F;
+  line-height: 1;
+}
+
+.separator {
+  height: 1px;
+  background: #EEEEEE;
+  margin: 4px 8px;
+}

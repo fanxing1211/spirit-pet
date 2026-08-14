@@ -1,0 +1,370 @@
+/* ========================================
+   紧凑模式 MiniChat
+   ======================================== */
+.miniChat {
+  position: absolute;
+  left: 0; top: 0; right: 0; bottom: 0;
+  -webkit-app-region: no-drag;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.miniChat > * {
+  pointer-events: auto;
+}
+
+/* ========================================
+   拖拽手柄（右下角小方块）
+   ======================================== */
+.dragHandle {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  cursor: grab;
+  -webkit-app-region: drag;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.dragHandle:hover { opacity: 1; }
+.dragHandle:active { cursor: grabbing; }
+
+/* ========================================
+   浮动气泡
+   ======================================== */
+.bubbleLayer {
+  position: absolute;
+  left: 110px;
+  top: 16px;
+  right: 16px;
+  bottom: 56px;
+  overflow: visible;
+}
+
+.floatBubble {
+  position: absolute;
+  min-width: 120px;
+  max-width: 180px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.1), 0 1px 4px rgba(0,0,0,0.06);
+  border: 1px solid rgba(255, 140, 66, 0.18);
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  transition: box-shadow 0.2s;
+}
+
+.floatBubble:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.15); }
+.floatBubble:active { cursor: grabbing; }
+
+.bubbleEnter { animation: bubbleIn 0.3s ease; }
+@keyframes bubbleIn {
+  from { opacity: 0; transform: scale(0.8) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.bubbleExit { animation: bubbleOut 0.2s ease forwards; }
+@keyframes bubbleOut {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.6); }
+}
+
+.bubbleDragBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  background: linear-gradient(135deg, #FFF0E6, #FFF8F0);
+  border-bottom: 1px solid #f5e6d8;
+  font-size: 11px;
+}
+
+.bubbleLabel { color: #c0a080; font-size: 11px; font-weight: 500; }
+
+.bubbleClose {
+  width: 18px; height: 18px;
+  border: none;
+  background: rgba(0,0,0,0.06);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 12px;
+  line-height: 1;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.bubbleClose:hover { background: rgba(255,80,80,0.15); color: #e04040; }
+
+.bubbleContent {
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #3D2B1F;
+  word-break: break-word;
+  white-space: pre-wrap;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.bubbleContent::-webkit-scrollbar { width: 3px; }
+.bubbleContent::-webkit-scrollbar-thumb { background: #ddd; border-radius: 2px; }
+
+/* 流式光标 */
+.cursor {
+  display: inline-block;
+  width: 2px; height: 14px;
+  background: #FF8C42;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  animation: blink 0.5s infinite;
+  border-radius: 1px;
+}
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* ========================================
+   迷你输入栏
+   ======================================== */
+.miniInputBar {
+  position: absolute;
+  left: 110px;
+  right: 30px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  padding: 4px 4px 4px 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  border: 1px solid rgba(255,140,66,0.1);
+}
+
+.miniInput {
+  flex: 1;
+  height: 30px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  color: #3D2B1F;
+  font-family: inherit;
+}
+
+.miniInput::placeholder { color: #c0b8b0; }
+.miniInput:disabled { opacity: 0.5; }
+
+.miniSendBtn {
+  width: 32px; height: 32px;
+  min-width: 32px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #FF8C42, #FFA864);
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.miniSendBtn:hover:not(:disabled) { transform: scale(1.08); box-shadow: 0 2px 8px rgba(255,140,66,0.3); }
+.miniSendBtn:active:not(:disabled) { transform: scale(0.95); }
+.miniSendDisabled { opacity: 0.35; cursor: not-allowed; }
+
+/* ========================================
+   面板模式 ChatPanel
+   ======================================== */
+.panel {
+  position: absolute;
+  top: 10px; left: 10px; right: 10px; bottom: 10px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255,140,66,0.15);
+  animation: panelIn 0.35s ease;
+  pointer-events: auto;
+}
+
+@keyframes panelIn {
+  from { opacity: 0; transform: scale(0.3); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ========================================
+   标题栏
+   ======================================== */
+.titleBar {
+  height: 36px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #FFF0E6, #FFF8F0);
+  border-bottom: 1px solid #F5E6D8;
+  flex-shrink: 0;
+  -webkit-app-region: drag;
+  cursor: grab;
+}
+
+.titleLeft { display: flex; align-items: center; gap: 6px; }
+.titleIcon { font-size: 16px; }
+.titleText { font-size: 13px; font-weight: 600; color: #FF8C42; }
+
+.titleRight { display: flex; align-items: center; gap: 4px; }
+
+.titleBtn {
+  width: 22px; height: 22px;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #C0B0A0;
+  transition: all 0.2s;
+  -webkit-app-region: no-drag;
+}
+
+.titleBtn:hover { background: rgba(255,140,66,0.1); color: #FF8C42; }
+.titleBtn:last-child:hover { background: rgba(255,80,80,0.1); color: #FF5050; }
+
+/* ========================================
+   消息区
+   ======================================== */
+.bodyArea {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  -webkit-app-region: no-drag;
+}
+
+.bodyArea::-webkit-scrollbar { width: 4px; }
+.bodyArea::-webkit-scrollbar-thumb { background: #E0D5C8; border-radius: 2px; }
+
+.emptyState {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.emptyIcon { font-size: 48px; animation: floatAnim 2.5s ease-in-out infinite; }
+@keyframes floatAnim {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.emptyText { font-size: 14px; color: #B0A090; text-align: center; line-height: 1.6; }
+
+.messageItem {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  animation: msgIn 0.3s ease;
+}
+@keyframes msgIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.messageItemUser { justify-content: flex-end; }
+.messageItemAssistant { justify-content: flex-start; }
+
+.avatar { flex-shrink: 0; }
+.avatarIcon {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFF0E6, #FFE4D0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.messageBubble {
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: break-word;
+  max-width: 75%;
+}
+.userBubble { background: #F0F0F0; color: #3D2B1F; border-radius: 12px 12px 4px 12px; }
+.aiBubble { background: linear-gradient(135deg, #FFF0E6, #FFE4D0); color: #3D2B1F; border-radius: 12px 12px 12px 4px; max-width: 80%; }
+.messageText { white-space: pre-wrap; }
+.streamingText { white-space: pre-wrap; }
+
+/* ========================================
+   输入区
+   ======================================== */
+.divider { height: 1px; background: #E8E8E8; flex-shrink: 0; }
+
+.inputWrapper {
+  flex-shrink: 0;
+  -webkit-app-region: no-drag;
+}
+
+.inputArea { padding: 8px 12px; background: #FFFFFF; }
+
+.inputRow { display: flex; align-items: flex-end; gap: 8px; }
+
+.inputField {
+  flex: 1;
+  min-height: 36px;
+  max-height: 80px;
+  padding: 8px 14px;
+  border: 1px solid #E0E0E0;
+  border-radius: 18px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #3D2B1F;
+  background: #FFFFFF;
+  outline: none;
+  resize: none;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+.inputField:focus { border-color: #FF8C42; }
+.inputField::placeholder { color: #C0C0C0; }
+.inputField:disabled { background: #F8F8F8; cursor: not-allowed; }
+
+.sendButton {
+  width: 32px; height: 32px;
+  min-width: 32px;
+  border-radius: 50%;
+  border: none;
+  background: #FF8C42;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.sendButton:hover:not(:disabled) { background: #E67A30; transform: scale(1.05); }
+.sendButton:active:not(:disabled) { transform: scale(0.95); }
+.sendButtonDisabled { opacity: 0.4; cursor: not-allowed; }

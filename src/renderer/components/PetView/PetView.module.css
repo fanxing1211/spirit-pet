@@ -1,0 +1,184 @@
+/* ============ 宠物区域 ============ */
+.petWrapper {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  -webkit-app-region: no-drag;
+  cursor: pointer;
+  z-index: 5;
+  user-select: none;
+}
+
+/* ============ 各动画状态 ============ */
+.idle {
+  animation: petFloat 3s ease-in-out infinite;
+}
+@keyframes petFloat {
+  0%, 100% { transform: translateY(-50%); }
+  50% { transform: translateY(calc(-50% - 6px)); }
+}
+
+.talking {
+  animation: petTalk 0.5s ease-in-out infinite;
+}
+@keyframes petTalk {
+  0%, 100% { transform: translateY(-50%); }
+  25% { transform: translateY(calc(-50% - 2px)); }
+  75% { transform: translateY(calc(-50% - 2px)); }
+}
+
+.waving {
+  animation: petWave 0.8s ease-in-out infinite;
+}
+@keyframes petWave {
+  0%, 100% { transform: translateY(-50%) rotate(0deg); }
+  15% { transform: translateY(calc(-50% - 4px)) rotate(8deg); }
+  30% { transform: translateY(calc(-50% - 4px)) rotate(-8deg); }
+  45% { transform: translateY(calc(-50% - 4px)) rotate(8deg); }
+  60% { transform: translateY(calc(-50% - 4px)) rotate(-8deg); }
+  75% { transform: translateY(calc(-50% - 4px)) rotate(8deg); }
+  90%, 100% { transform: translateY(-50%) rotate(0deg); }
+}
+
+.bored {
+  animation: petBored 4s ease-in-out forwards;
+}
+@keyframes petBored {
+  0% { transform: translateY(-50%) rotate(0deg); }
+  20% { transform: translateY(calc(-50% + 6px)) rotate(-7deg); }
+  60% { transform: translateY(calc(-50% + 6px)) rotate(-7deg); }
+  80% { transform: translateY(calc(-50% + 3px)) rotate(-3deg); }
+  100% { transform: translateY(-50%) rotate(0deg); }
+}
+
+.clicked {
+  animation: petBounce 0.45s ease;
+}
+@keyframes petBounce {
+  0% { transform: translateY(-50%) scale(1); }
+  35% { transform: translateY(-50%) scale(1.15); }
+  65% { transform: translateY(-50%) scale(0.93); }
+  100% { transform: translateY(-50%) scale(1); }
+}
+
+/* ============ 宠物本体 ============ */
+.petCharacter {
+  position: relative;
+  width: 110px;
+  height: 150px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 2;
+  transition: filter 0.3s ease;
+}
+
+.petImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  transition: transform 0.25s ease, filter 0.25s ease;
+  pointer-events: none;
+}
+
+.petWrapper:hover .petImage {
+  transform: scale(1.05);
+}
+
+/* ============ 光晕 ============ */
+.petGlow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 130px;
+  height: 160px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at center, rgba(255, 200, 160, 0.35) 0%, rgba(255, 200, 160, 0) 70%);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.petWrapper:hover .petGlow {
+  opacity: 1;
+}
+
+/* ============ 阴影 ============ */
+.shadow {
+  width: 72px;
+  height: 10px;
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 50%;
+  margin-top: -4px;
+  z-index: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.petWrapper:hover .shadow {
+  transform: scale(1.1);
+  opacity: 0.16;
+}
+
+/* ============ hover 提示 ============ */
+.hint {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 10px;
+  font-size: 12px;
+  color: #8B5E3C;
+  background: rgba(255, 248, 240, 0.92);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  white-space: nowrap;
+  opacity: 0;
+  animation: hintIn 0.25s ease forwards;
+  pointer-events: none;
+  z-index: 10;
+}
+@keyframes hintIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(6px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ============ 点击粒子 ============ */
+.particle {
+  position: fixed;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.heart::before {
+  content: '♥';
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 18px;
+  color: #FF6B81;
+  animation: floatUp 0.9s ease-out forwards;
+}
+
+.sparkle::before {
+  content: '✨';
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 14px;
+  animation: floatUp 0.9s ease-out forwards;
+}
+
+@keyframes floatUp {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6) rotate(0deg); }
+  100% { opacity: 0; transform: translate(-50%, -90px) scale(1.2) rotate(20deg); }
+}

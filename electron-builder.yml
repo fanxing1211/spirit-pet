@@ -1,0 +1,33 @@
+appId: com.spiritpet.app
+productName: 灵伴
+copyright: Copyright © 2024
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - src/resources/**/*
+  - package.json
+
+win:
+  icon: src/resources/icon.ico
+  target:
+    - nsis
+  artifactName: ${productName}-Setup-${version}.${ext}
+
+mac:
+  icon: src/resources/icon.png
+  target:
+    - dmg
+  artifactName: ${productName}-${version}.${ext}
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: 灵伴
+
+asar: true
+compression: maximum
